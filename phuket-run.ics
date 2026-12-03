@@ -1,0 +1,121 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Phuket Run//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Phuket Run
+BEGIN:VEVENT
+UID:o1@phuket-run
+DTSTAMP:20261203T100000Z
+DTSTART:20261203T213000Z
+DTEND:20261203T220000Z
+SUMMARY:Leave home for Udon Thani airport
+DESCRIPTION:2 h 30 m drive · car parked by 07:00 · Airport car parks A\, B or C: covered\, guarded\, 200 baht per 24 hours. · Photograph the bay number. Keep the parking ticket with the passport: you pay on the way out on Tuesday.
+LOCATION:Udon Thani International Airport
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave home for Udon Thani airport
+TRIGGER:-PT60M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave home for Udon Thani airport
+TRIGGER:-PT15M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave home for Udon Thani airport
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:o4@phuket-run
+DTSTAMP:20261203T100000Z
+DTSTART:20261204T013000Z
+DTEND:20261204T023500Z
+SUMMARY:TG 003 departs for Bangkok
+DESCRIPTION:1 h 05 m · lands Suvarnabhumi 09:35
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TG 003 departs for Bangkok
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:o7@phuket-run
+DTSTAMP:20261203T100000Z
+DTSTART:20261204T043000Z
+DTEND:20261204T060000Z
+SUMMARY:TG 207 departs for Phuket
+DESCRIPTION:1 h 30 m · lands 13:00\, domestic terminal
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TG 207 departs for Phuket
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p1@phuket-run
+DTSTAMP:20261203T100000Z
+DTSTART:20261207T100000Z
+DTEND:20261207T103000Z
+SUMMARY:Book tomorrow's car and check in online
+DESCRIPTION:Car for 07:05 · TG228 at 09:05 · Bell desk or concierge: a car for 07:05 to the domestic terminal. Hotel car 1\,700 to 1\,800\; or schedule a Grab in the app (300 to 400) and ask the bell desk for a local taxi as the fallback. · Online check-in for TG228 and TG004\; screenshot both passes. · Settle anything on the room tonight so the morning is only a key drop.
+LOCATION:JW Marriott Phuket Resort & Spa\, Mai Khao
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Book tomorrow's car and check in online
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r1@phuket-run
+DTSTAMP:20261203T100000Z
+DTSTART:20261208T000500Z
+DTEND:20261208T003500Z
+SUMMARY:Leave the hotel for Phuket airport
+DESCRIPTION:20 min · domestic terminal\, Thai Airways · Long-weekend return traffic this morning. Do not leave later than 07:20. · No airport fee in this direction.
+LOCATION:JW Marriott Phuket Resort & Spa\, Mai Khao
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave the hotel for Phuket airport
+TRIGGER:-PT60M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave the hotel for Phuket airport
+TRIGGER:-PT15M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave the hotel for Phuket airport
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r4@phuket-run
+DTSTAMP:20261203T100000Z
+DTSTART:20261208T020500Z
+DTEND:20261208T033500Z
+SUMMARY:TG 228 departs for Bangkok
+DESCRIPTION:1 h 30 m · lands 10:35
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TG 228 departs for Bangkok
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r7@phuket-run
+DTSTAMP:20261203T100000Z
+DTSTART:20261208T053000Z
+DTEND:20261208T064000Z
+SUMMARY:TG 004 departs for Udon Thani
+DESCRIPTION:1 h 10 m · lands 13:40
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TG 004 departs for Udon Thani
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
