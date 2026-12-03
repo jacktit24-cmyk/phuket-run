@@ -29,19 +29,19 @@
       name: "JW Marriott Phuket Resort & Spa",
       address: "231 Moo 3, Mai Khao, Thalang, Phuket 83110 (northwest corner of the island, on Mai Khao beach)",
       phone: "+66 76 338 000", tel: "+6676338000",
-      checkIn: "15:00 at the JW Marriott · 16:00 for the Marriott Vacation Club villas",
-      checkOut: "12:00 at the JW Marriott · 10:00 for the Vacation Club villas",
-      booking: "Held by your parents through the Marriott Vacation Club (timeshare). No booking number of your own: give their name at the desk.",
+      checkIn: "16:00 for the Phuket Beach Club villas (the JW's own rooms are 15:00)",
+      checkOut: "10:00 for the Phuket Beach Club villas (12:00 for JW rooms)",
+      booking: "Held by your parents at Marriott's Phuket Beach Club, the Vacation Club villas inside the JW resort. No booking number of your own: give their name at the JW front desk.",
       th: { name: "เจดับบลิว แมริออท ภูเก็ต รีสอร์ท แอนด์ สปา", address: "231 หมู่ 3 ตำบลไม้ขาว อำเภอถลาง จังหวัดภูเก็ต 83110" },
       gmaps: "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Phuket+Resort+%26+Spa",
       gmapsDir: "https://www.google.com/maps/dir/?api=1&destination=JW+Marriott+Phuket+Resort+%26+Spa&travelmode=driving",
       amaps: "https://maps.apple.com/?q=JW+Marriott+Phuket+Resort+%26+Spa&ll=8.1687,98.2985",
       timeshare: [
-        { c: "warn", t: "<b>Ask your parents which club they are in before you land.</b> There are two Marriott Vacation Club properties at Mai Khao and they are not in the same place." },
-        "<b>Marriott's Phuket Beach Club</b> (230, 232 Moo 3) is inside the JW Marriott resort: same entrance, same lobby, same pools and restaurants. Check in at the JW front desk, then a golf cart takes you to the villa. For this one, the driver card for the JW Marriott is exactly right.",
-        "<b>Marriott's Mai Khao Beach</b> (234 Moo 3) is a separate site up the road beside Turtle Village, behind the Anantara, with its own front desk. Its guests may use the JW restaurants but not the pools.",
-        "Both use the hotel number, +66 76 338 000. A resort shuttle links the villas, the JW lobby, Turtle Village and the Mai Khao Beach front desk.",
-        "Vacation Club check-in is 16:00 and check-out 10:00. On 8 Dec you leave about 07:05, so the checkout time does not bite."
+        { c: "good", t: "<b>Marriott's Phuket Beach Club</b> (230, 232 Moo 3, Mai Khao) is the older of the two Vacation Club properties and sits <b>inside the JW Marriott resort</b>: same entrance, same lobby, same pools, restaurants and beach." },
+        "<b>Where to go:</b> the driver drops you at the <b>JW Marriott lobby</b>. Check in at the JW front desk under your parents' name, then a golf cart takes you to the villa, 5 to 10 minutes on foot from the lobby.",
+        "<b>Times:</b> villas are ready from 16:00 and check-out is 10:00. You land at 13:00 and reach the lobby about 14:00, so expect to drop the bag with the bell desk or go straight to your parents' villa.",
+        "Phone for the club and the hotel is the same: +66 76 338 000. A resort shuttle links the villas, the JW lobby and Turtle Village.",
+        { c: "warn", t: "<b>Not yours:</b> Marriott's Mai Khao Beach is a different, newer club up the road by Turtle Village. If a driver or an app offers it, say JW Marriott." }
       ],
       nearby: [
         "<b>Turtle Village</b>: open-air shops, restaurants and a 7-Eleven, about 5 minutes on foot from the JW lobby. The cheap place for water, snacks and a SIM top-up.",
@@ -63,7 +63,7 @@
           facts: [
             { c: "good", t: "<b>Price is fixed in the app before you book</b>, card or cash, the route is tracked, and it is the only app with an official pickup zone at the airport." },
             "Where: ground floor, <b>outside Exit 1</b> of the domestic terminal, Grab booth slightly to the right. One source says the departures level instead, so follow the pickup pin the app shows.",
-            "Set the destination to <b>JW Marriott Phuket Resort & Spa</b> (or Marriott's Mai Khao Beach if that is the club). Check the plate before getting in.",
+            "Set the destination to <b>JW Marriott Phuket Resort & Spa</b>: the Phuket Beach Club shares its entrance and lobby. Check the plate before getting in.",
             "If the price has surged past about 500 or no car is found in 10 minutes, walk back in and take the counter fare."
           ],
           confirm: ["The plate matches the app", "The driver confirms the app price, nothing extra in cash"],
@@ -129,8 +129,7 @@
       price: { tab: "How much?", th: "ไปโรงแรมนี้\nราคาเท่าไหร่ครับ", th2: "ราคาต่อคัน รวมค่าธรรมเนียมสนามบินแล้วใช่ไหมครับ", en: "How much to this hotel? Is that per car, with the airport fee included?" },
       meter: { tab: "Meter", th: "กรุณาเปิดมิเตอร์\nด้วยครับ", th2: "มิเตอร์ + ค่าธรรมเนียมสนามบิน 100 บาท", en: "Please turn on the meter. Meter plus the 100 baht airport fee." },
       nostop: { tab: "No stops", th: "ไม่แวะที่ไหนนะครับ\nไปโรงแรมเลย", th2: "ไม่ไปบริษัททัวร์ ไม่ไปร้านค้า", en: "No stops, please. Straight to the hotel. No tour office, no shops." },
-      club: { tab: "Beach Club", th: "แมริออท ภูเก็ต บีช คลับ\nอยู่ในโรงแรม เจดับบลิว แมริออท ไม้ขาว", th2: "ส่งที่ล็อบบี้ เจดับบลิว แมริออท ครับ", tel: "076-338-000", en: "Marriott's Phuket Beach Club, inside the JW Marriott Mai Khao. Drop me at the JW Marriott lobby." },
-      club2: { tab: "Mai Khao Beach club", th: "แมริออท ไม้ขาว บีช\nใกล้ เทอร์เทิล วิลเลจ ไม้ขาว", th2: "234 หมู่ 3 ตำบลไม้ขาว อำเภอถลาง\nอยู่หลังโรงแรมอนันตรา ไม้ขาว", tel: "076-338-000", en: "Marriott's Mai Khao Beach, near Turtle Village, 234 Moo 3, Mai Khao, behind the Anantara. (Thai spelling of the club names is my transliteration, not an official one.)" },
+      club: { tab: "Phuket Beach Club", th: "แมริออท ภูเก็ต บีช คลับ\nอยู่ในโรงแรม เจดับบลิว แมริออท ไม้ขาว", th2: "ส่งที่ล็อบบี้ เจดับบลิว แมริออท ครับ", tel: "076-338-000", en: "Marriott's Phuket Beach Club, inside the JW Marriott Mai Khao. Drop me at the JW Marriott lobby." },
       airport: { tab: "To the airport", th: "ไปสนามบินภูเก็ต\nอาคารผู้โดยสารภายในประเทศ", th2: "สายการบินไทย (การบินไทย)\nเครื่องออก 09:05 น.", en: "To Phuket airport, domestic terminal. Thai Airways. The flight leaves at 09:05." },
       receipt: { tab: "Receipt", th: "ขอใบเสร็จด้วยครับ", en: "A receipt, please." }
     },
@@ -158,7 +157,7 @@
       var leaveHotel = floor5(plus(T("2026-12-08T09:05"), -(100 + dP)));
       function add(o) { s.push(o); }
       add({ id: "o0", kind: "prepare", at: T("2026-12-04T00:00"), until: leaveHome, title: "Before you leave: check in online, pack, sleep", sub: "Alarm for " + fmtHM(plus(leaveHome, -40)),
-        body: ["Online check-in for TG003 and TG207 if it lets you, then screenshot both boarding passes.", "Passport, phone cable and cash for the airport parking (about 1,000 baht) by the car keys.", "One question for your parents before you land: <b>Phuket Beach Club or Mai Khao Beach?</b>"],
+        body: ["Online check-in for TG003 and TG207 if it lets you, then screenshot both boarding passes.", "Passport, phone cable and cash for the airport parking (about 1,000 baht) by the car keys.", "You are staying at <b>Marriott's Phuket Beach Club, inside the JW Marriott</b>. The ride destination and the Thai card are the JW Marriott."],
         checks: ["Checked in online, boarding passes saved", "Passport in the bag", "Bag under 32 kg", "Fuel in the car", "Alarm set"] });
       add({ id: "o1", kind: "drive", alert: "lead", cal: true, at: leaveHome, until: plus(leaveHome, dH + 15), title: "Leave home for Udon Thani airport", sub: (dH >= 60 ? Math.floor(dH / 60) + " h " + (dH % 60 ? (dH % 60) + " m" : "") : dH + " min") + " drive · car parked by 07:00",
         body: ["Airport car parks A, B or C: covered, guarded, 200 baht per 24 hours.", "Photograph the bay number. Keep the parking ticket with the passport: you pay on the way out on Tuesday."],
@@ -177,8 +176,8 @@
         checks: ["Bag collected", "Ride chosen, price known"] });
       add({ id: "o9", kind: "ride", at: T("2026-12-04T13:35"), until: plus(T("2026-12-04T13:35"), dP + 10), title: "Ride to the JW Marriott, Mai Khao", sub: "15 km north · " + dP + " min", view: "ride", viewLabel: "Ride checklist and Thai card",
         body: ["North on Thepkasattri Road (402), then west to Mai Khao beach. No tolls."] });
-      add({ id: "o10", kind: "hotel", at: plus(T("2026-12-04T13:35"), dP + 10), until: T("2026-12-04T17:00"), title: "Arrive: JW Marriott lobby", sub: "Rooms from 15:00 (hotel) or 16:00 (Vacation Club)", view: "hotel", viewLabel: "Hotel details",
-        body: ["Give your parents' name at the front desk. Phuket Beach Club guests check in here and ride a golf cart to the villa.", "If the room is not ready, leave the bag with the bell desk and use the pools."] });
+      add({ id: "o10", kind: "hotel", at: plus(T("2026-12-04T13:35"), dP + 10), until: T("2026-12-04T17:00"), title: "Arrive: JW Marriott lobby", sub: "Phuket Beach Club villas from 16:00", view: "hotel", viewLabel: "Hotel details",
+        body: ["Phuket Beach Club checks in <b>here, at the JW front desk</b>: give your parents' name, then a golf cart runs you to the villa.", "Before 16:00 the villa may not be released to a new guest: leave the bag with the bell desk or call your parents to meet you in the lobby."] });
       add({ id: "d5", kind: "day", at: T("2026-12-05T08:00"), until: T("2026-12-05T22:00"), title: "Sat 5 Dec: public holiday at Mai Khao", sub: "Day 2 of 5", body: ["National Day and Father's Day: banks closed, the resort is at its busiest of the long weekend.", "Turtle Village is 5 minutes on foot for a 7-Eleven and cheaper meals."] });
       add({ id: "d6", kind: "day", at: T("2026-12-06T08:00"), until: T("2026-12-06T22:00"), title: "Sun 6 Dec: Mai Khao", sub: "Day 3 of 5", body: ["Plane spotting at the runway end of the beach is a short taxi ride south."] });
       add({ id: "d7", kind: "day", at: T("2026-12-07T08:00"), until: T("2026-12-07T17:00"), title: "Mon 7 Dec: last full day", sub: "Substitute holiday", body: ["Tomorrow starts early: sort the ride and the bill this evening."] });

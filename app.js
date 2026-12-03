@@ -131,14 +131,14 @@
   function renderHotel() {
     var H = D.hotel;
     $("v-hotel").innerHTML =
-      '<div class="isl"><div class="row sp"><span class="lbl">where you sleep · 4 to 8 Dec · 4 nights</span><span class="pill green">Mai Khao</span></div>' +
+      '<div class="isl"><div class="row sp"><span class="lbl">where you sleep · 4 to 8 Dec · 4 nights</span><span class="pill green">Phuket Beach Club</span></div>' +
       '<h2 style="margin-top:8px">' + esc(H.name) + "</h2>" +
       '<div class="th" style="font-size:19px;font-weight:600;margin-top:6px;color:#000">' + esc(H.th.name) + "</div>" +
       '<dl class="kv"><dt>address</dt><dd>' + esc(H.address) + '</dd><dt>in Thai</dt><dd class="th">' + esc(H.th.address) + "</dd><dt>phone</dt><dd><a href=\"tel:" + H.tel + '">' + esc(H.phone) + "</a></dd>" +
       "<dt>check-in</dt><dd>" + esc(H.checkIn) + "</dd><dt>check-out</dt><dd>" + esc(H.checkOut) + "</dd><dt>booking</dt><dd>" + esc(H.booking) + "</dd></dl>" +
       '<div class="btns"><a class="btn lime" href="tel:' + H.tel + '">Call the hotel</a><a class="btn" target="_blank" rel="noopener" href="' + esc(H.amaps) + '">Apple Maps</a><a class="btn" target="_blank" rel="noopener" href="' + esc(H.gmaps) + '">Google Maps</a></div>' +
       '<div class="btns"><button class="btn navy wide" data-ov="hotel">Show the hotel card in Thai</button></div></div>' +
-      '<div class="isl"><div class="lbl">the timeshare side</div><ul class="facts">' + H.timeshare.map(li).join("") + '</ul><div class="btns"><button class="btn" data-ov="club">Show driver: Marriott Vacation Club, in Thai</button></div></div>' +
+      '<div class="isl"><div class="lbl">your villa · Marriott\'s Phuket Beach Club</div><ul class="facts">' + H.timeshare.map(li).join("") + '</ul><div class="btns"><button class="btn" data-ov="club">Show driver: Phuket Beach Club, in Thai</button></div></div>' +
       '<div class="isl"><div class="lbl">your notes · saved on this phone only</div><textarea class="fld" id="notes" placeholder="Villa or room number, your parents\' room, the bell desk name, anything to remember" style="margin-top:8px">' + esc(S.notes) + "</textarea></div>" +
       '<div class="isl"><div class="lbl">on the property and nearby</div><ul class="facts">' + H.nearby.map(li).join("") + "</ul></div>" +
       '<div class="isl" id="wxbox"><div class="lbl">Mai Khao weather · live</div><p style="margin-top:6px" id="wxmsg">Loading the forecast…</p></div>';
