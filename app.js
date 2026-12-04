@@ -121,7 +121,7 @@
       '<div class="isl"><div class="row sp"><span class="lbl">Phuket airport → JW Marriott, Mai Khao</span><span class="pill blue">' + R.distanceKm + " km · " + R.driveMin + " min</span></div>" +
       '<h2 style="margin-top:8px">Pick the ride before you leave the terminal</h2>' +
       '<p style="margin-top:6px">' + R.intro + "</p>" +
-      '<div class="btns"><button class="btn lime" data-ov="hotel"><span class="th" style="font-weight:700">แสดงคนขับ</span> · Show driver</button><a class="btn" target="_blank" rel="noopener" href="' + esc(D.hotel.gmapsDir) + '">Map the route</a></div>' +
+      '<div class="btns"><button class="btn lime" data-ov="hotel"><span class="th" style="font-weight:700">แสดงคนขับ</span> · Show driver</button><button class="btn" data-go="map">Live map</button></div>' +
       '<div class="groove" style="margin-top:12px"><div class="lbl">where exactly · from Dad</div><ul class="facts">' + D.hotel.arrival.slice(1, 4).map(li).join("") + '</ul><div class="btns"><button class="btn sm lime" data-ov="villa">Thai card: past the entrance</button>' + dadBtn("sm") + "</div></div></div>" +
       opts + pre +
       '<div class="isl"><div class="lbl">meter check</div><h3 style="margin-top:6px">What the meter should read</h3>' +
@@ -141,10 +141,10 @@
       '<h2 style="margin-top:8px">' + esc(H.name) + "</h2>" +
       '<p style="margin-top:4px">' + esc(H.club) + "</p>" +
       '<div class="groove" style="margin-top:12px"><div class="lbl">getting to the door · from Dad</div><ul class="facts">' + H.arrival.map(li).join("") + "</ul></div>" +
-      '<div class="btns">' + dadBtn("") + '<a class="btn lime" target="_blank" rel="noopener" href="' + esc(P.dad) + '">Open Dad\'s pin</a></div>' +
+      '<div class="btns"><button class="btn lime" data-go="map">Open the live map</button>' + dadBtn("") + '<a class="btn" target="_blank" rel="noopener" href="' + esc(P.dad) + '">Dad\'s pin</a></div>' +
       '<div class="btns"><a class="btn sm" target="_blank" rel="noopener" href="' + esc(P.amaps) + '">Pin in Apple Maps</a><a class="btn sm" target="_blank" rel="noopener" href="' + esc(H.gmapsDir) + '">Directions to the pin</a></div>' +
       '<div class="btns"><button class="btn navy" data-ov="villa">Thai card: past the entrance</button><button class="btn" data-ov="gate">Thai card: at the barrier</button></div>' +
-      '<p class="note">Pin: ' + esc(P.coords) + ", about 600 m south of the JW main lobby. Dad's words: “" + esc(H.dadSaid) + "”</p></div>" +
+      '<p class="note">Pin: ' + esc(P.coords) + ", about 550 m past the JW main entrance by road. Dad's words: “" + esc(H.dadSaid) + "”</p></div>" +
       '<div class="isl"><div class="lbl">Dad\'s number · saved on this phone only</div><input class="fld mono" id="dadtel" type="tel" inputmode="tel" autocomplete="off" placeholder="+1 or +66 number, with country code" value="' + esc(S.dadTel || "") + '" style="margin-top:8px"><p class="note">Type it once and every Call Dad button in the app dials it. It is never uploaded.</p></div>' +
       '<div class="isl"><div class="lbl">the resort</div><h3 style="margin-top:6px">JW Marriott Phuket Resort & Spa</h3><div class="th" style="font-size:18px;font-weight:600;margin-top:4px;color:#000">' + esc(H.th.name) + "</div>" +
       '<dl class="kv"><dt>address</dt><dd>' + esc(H.address) + '</dd><dt>in Thai</dt><dd class="th">' + esc(H.th.address) + "</dd><dt>switchboard</dt><dd><a href=\"tel:" + H.tel + '">' + esc(H.phone) + "</a></dd>" +
@@ -253,7 +253,8 @@
   function go(v) {
     document.querySelectorAll(".view").forEach(function (x) { x.classList.toggle("on", x.id === "v-" + v); });
     document.querySelectorAll("#dock button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-v") === v); });
-    if (v === "ride") renderRide(); if (v === "hotel") renderHotel(); if (v === "flights") renderFlights(); if (v === "more") renderMore(); if (v === "now") renderNow();
+    if (v === "map" && window.MapView) window.MapView.show(); if (v === "ride") renderRide(); if (v === "hotel") renderHotel(); if (v === "flights") renderFlights(); if (v === "more") renderMore(); if (v === "now") renderNow();
+    var fb = $("fab"); if (fb) fb.style.display = v === "map" ? "none" : "";
     try { history.replaceState(null, "", "#" + v); } catch (e) {}
     window.scrollTo(0, 0);
   }
@@ -302,7 +303,8 @@
 
   rebuild();
   var first = (location.hash || "").replace("#", "");
-  go(["now", "ride", "hotel", "flights", "more"].indexOf(first) >= 0 ? first : "now");
+  window.APP = { dadBtn: dadBtn, toast: toast, go: go };
+  go(["now", "map", "ride", "hotel", "flights", "more"].indexOf(first) >= 0 ? first : "now");
   tick(); setInterval(tick, 1000);
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 })();

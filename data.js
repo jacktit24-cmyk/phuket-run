@@ -26,7 +26,8 @@
     links: { checkin: "https://www.thaiairways.com/en-th/content/check-in/", manage: "https://www.thaiairways.com/", tgTel: "+6623561111" },
 
     hotel: {
-      name: "Your parents' villa at the JW Marriott Phuket",
+      name: "Villa 3133 · your parents' villa at the JW Marriott Phuket",
+      villa: "3133",
       club: "Marriott's Phuket Beach Club, inside the JW Marriott Phuket Resort & Spa",
       address: "231 Moo 3, Mai Khao, Thalang, Phuket 83110 (northwest corner of the island, on Mai Khao beach)",
       phone: "+66 76 338 000", tel: "+6676338000",
@@ -45,7 +46,7 @@
         { c: "good", t: "<b>Tell the driver JW Marriott Phuket, Mai Khao.</b> Every driver and every app knows it, and the fare is the same." },
         "<b>When the car passes the JW's main entrance, call Dad.</b> They walk down and wait for you.",
         { c: "warn", t: "<b>Do not turn in at the main entrance.</b> Carry on past it and take the <b>last turn on the right</b>. There is a movable barrier there." },
-        "<b>Drive to the pin. It is the first building.</b> The pin sits about 600 m south of the main lobby, so the lobby is the wrong place to get out with a bag.",
+        "<b>Drive to the pin. It is the first building: Villa 3133.</b> They meet you outside the building, so you do not have to find the door. The pin is about 550 m further down the road than the main entrance, so the lobby is the wrong place to get out with a bag.",
         "If the guard at the barrier asks, you are visiting your parents, who are Marriott's Phuket Beach Club owners in that building. The Thai card for the barrier says it."
       ],
       dadSaid: "Carry on past the main hotel entrance and take the last turn on your right. There is a movable barrier there and drive to the pin. We are in that first building. Call when you are past the main entrance and we will be down there waiting. Call anytime with any questions.",
@@ -65,9 +66,21 @@
       ]
     },
 
+    geo: {
+      pin: [8.1638115, 98.2957882], airport: [8.10834, 98.30668], turnoff: [8.16856, 98.30038], entrance: [8.16842, 98.29505], lastTurn: [8.16396, 98.29615],
+      entranceToPinM: 550, routeKm: 14.6, routeMin: 21,
+      lastKm: [
+        "<b>Left off Thepkasattri Road</b> (the main north-south road) onto the Mai Khao beach road. About 1.2 km to go.",
+        "About 600 m on, <b>Turtle Village</b> is on your right and the road bends left, to the south. The <b>JW Marriott main entrance</b> with its gate is at that bend.",
+        "<b>Do not turn in. Call Dad now.</b> Carry straight on south for about 550 m, the hotel on your right.",
+        "<b>Take the last turn on the right.</b> There is a movable barrier.",
+        "<b>First building, about 40 m in: Villa 3133.</b> They are waiting outside."
+      ]
+    },
+
     ride: {
       checked: "3 Dec 2026", distanceKm: 15, driveMin: 20,
-      intro: "The hotel is only about 15 km north of the terminal, 15 to 20 minutes. That short hop is where visitors get overcharged, because touts quote Patong prices. A fair price is <b>300 to 500 baht for the whole car</b>. Anything from the hotel itself is about 1,800. You are going to your parents' villa building, about 600 m past the hotel's main entrance, not to the lobby.",
+      intro: "The hotel is only about 15 km north of the terminal, 15 to 20 minutes. That short hop is where visitors get overcharged, because touts quote Patong prices. A fair price is <b>300 to 500 baht for the whole car</b>. Anything from the hotel itself is about 1,800. You are going to your parents' villa building (Villa 3133), about 550 m past the hotel's main entrance, not to the lobby.",
       meter: { flag: 50, flagKm: 2, rate1: 12, rate1To: 15, rate2: 10, airportFee: 100 },
       meterNote: "Official Phuket tariff: 50 baht for the first 2 km, 12 baht per km up to 15 km, 10 baht per km after that, plus the 100 baht airport pickup fee. Nothing else is legitimate: no bag fee, no night fee, no tolls on this route.",
       options: [
@@ -75,7 +88,7 @@
           facts: [
             { c: "good", t: "<b>Price is fixed in the app before you book</b>, card or cash, the route is tracked, and it is the only app with an official pickup zone at the airport." },
             "Where: ground floor, <b>outside Exit 1</b> of the domestic terminal, Grab booth slightly to the right. One source says the departures level instead, so follow the pickup pin the app shows.",
-            "Set the destination to <b>JW Marriott Phuket Resort & Spa</b>. Once in the car, show the Thai card <b>Past the entrance</b>: you are going about 600 m beyond the main entrance, to the villa building. Check the plate before getting in.",
+            "Set the destination to <b>JW Marriott Phuket Resort & Spa</b>. Once in the car, show the Thai card <b>Past the entrance</b>: you are going about 550 m beyond the main entrance, to the villa building (Villa 3133). Check the plate before getting in.",
             "If the price has surged past about 500 or no car is found in 10 minutes, walk back in and take the counter fare."
           ],
           confirm: ["The plate matches the app", "The driver confirms the app price, nothing extra in cash"],
@@ -139,8 +152,8 @@
 
     cards: {
       hotel: { tab: "To the hotel", th: "กรุณาไปส่งที่\nโรงแรม เจดับบลิว แมริออท ภูเก็ต\nหาดไม้ขาว", th2: "231 หมู่ 3 ตำบลไม้ขาว อำเภอถลาง ภูเก็ต\n(ไปทางเหนือของสนามบิน ไม่ใช่ป่าตอง)", tel: "076-338-000", en: "Please take me to the JW Marriott Phuket hotel, Mai Khao beach. 231 Moo 3, Mai Khao, Thalang, Phuket. (North of the airport, not Patong.)" },
-      villa: { tab: "Past the entrance", th: "เลยทางเข้าหลักของโรงแรมไปก่อน\nแล้วเลี้ยวขวาที่ทางเข้าสุดท้าย", th2: "มีไม้กั้นทางเข้า · ส่งที่ตึกแรกครับ\nไม่ต้องเข้าล็อบบี้\n(วิลล่า แมริออท ภูเก็ต บีช คลับ)", en: "Please go past the hotel's main entrance first, then turn right at the last entrance. There is a barrier gate. Drop me at the first building. No need to go to the lobby. (Marriott's Phuket Beach Club villas.)" },
-      gate: { tab: "At the barrier", th: "มาหาพ่อแม่ครับ\nพักอยู่ที่ตึกนี้", th2: "แขกของ แมริออท ภูเก็ต บีช คลับ\nพ่อแม่รออยู่ข้างล่างครับ", en: "I am here to see my parents, who are staying in this building. Guests of Marriott's Phuket Beach Club. They are waiting downstairs." },
+      villa: { tab: "Past the entrance", th: "เลยทางเข้าหลักของโรงแรมไปก่อน\nแล้วเลี้ยวขวาที่ทางเข้าสุดท้าย", th2: "มีไม้กั้นทางเข้า · ส่งที่ตึกแรกครับ\nไม่ต้องเข้าล็อบบี้\n(วิลล่า 3133 · แมริออท ภูเก็ต บีช คลับ)", en: "Please go past the hotel's main entrance first, then turn right at the last entrance. There is a barrier gate. Drop me at the first building. No need to go to the lobby. (Villa 3133, Marriott's Phuket Beach Club.)" },
+      gate: { tab: "At the barrier", th: "มาหาพ่อแม่ครับ\nพักอยู่วิลล่า 3133", th2: "แขกของ แมริออท ภูเก็ต บีช คลับ\nพ่อแม่รออยู่หน้าตึกครับ", en: "I am here to see my parents, who are staying in Villa 3133. Guests of Marriott's Phuket Beach Club. They are waiting outside the building." },
       fare: { tab: "Fare agreed", th: "ตกลงราคา {fare} บาท\nต่อคัน รวมทุกอย่างแล้ว", th2: "รวมค่าธรรมเนียมสนามบิน 100 บาทแล้ว\nไม่แวะที่ไหน ไปโรงแรมเลยนะครับ", en: "Agreed: {fare} baht for the whole car, everything included, the 100 baht airport fee included. No stops, straight to the hotel." },
       price: { tab: "How much?", th: "ไปโรงแรมนี้\nราคาเท่าไหร่ครับ", th2: "ราคาต่อคัน รวมค่าธรรมเนียมสนามบินแล้วใช่ไหมครับ", en: "How much to this hotel? Is that per car, with the airport fee included?" },
       meter: { tab: "Meter", th: "กรุณาเปิดมิเตอร์\nด้วยครับ", th2: "มิเตอร์ + ค่าธรรมเนียมสนามบิน 100 บาท", en: "Please turn on the meter. Meter plus the 100 baht airport fee." },
@@ -189,10 +202,10 @@
       add({ id: "o8", kind: "arrive", alert: true, at: T("2026-12-04T13:00"), until: T("2026-12-04T13:35"), title: "Phuket: collect the bag, then pick the ride", sub: "Do not talk to anyone before the counters", view: "ride", viewLabel: "Open the ride chooser",
         body: ["Domestic arrival: no immigration. Bag belt, then the counters are just outside baggage claim.", "Best pick: <b>Grab from Exit 1</b>, 300 to 450 baht. Fallback: the fixed-fare counter, about 500.", "Open Grab while waiting at the belt so the price is on screen before anyone quotes you one."],
         checks: ["Bag collected", "Ride chosen, price known"] });
-      add({ id: "o9", kind: "ride", callParent: true, at: T("2026-12-04T13:35"), until: plus(T("2026-12-04T13:35"), dP + 10), title: "Ride to the villa at the JW Marriott, Mai Khao", sub: "15 km north · " + dP + " min · call Dad at the main entrance", view: "ride", viewLabel: "Ride checklist and Thai cards",
+      add({ id: "o9", kind: "ride", callParent: true, at: T("2026-12-04T13:35"), until: plus(T("2026-12-04T13:35"), dP + 10), title: "Ride to Villa 3133 at the JW Marriott, Mai Khao", sub: "15 km north · " + dP + " min · call Dad at the main entrance", view: "map", viewLabel: "Open the live map",
         body: ["North on Thepkasattri Road (402), then west to Mai Khao beach. No tolls.", "<b>Call Dad as the car passes the JW's main entrance.</b> They come down to meet you.", "<b>Do not turn in at the main entrance.</b> Carry on, take the <b>last turn on the right</b>, through the movable barrier, to the <b>first building</b>."],
         checks: ["Driver shown: past the entrance, last right turn", "Called Dad at the main entrance"], link: { href: "https://www.google.com/maps/dir/?api=1&destination=8.1638115,98.2957882&travelmode=driving", label: "Map to Dad's pin" } });
-      add({ id: "o10", kind: "arrive", callParent: true, at: plus(T("2026-12-04T13:35"), dP + 10), until: T("2026-12-04T16:00"), title: "Arrive: the villa building, first after the barrier", sub: "Past the main entrance · last right turn · parents waiting downstairs", view: "hotel", viewLabel: "Arrival directions and pin",
+      add({ id: "o10", kind: "arrive", callParent: true, at: plus(T("2026-12-04T13:35"), dP + 10), until: T("2026-12-04T16:00"), title: "Arrive: Villa 3133, the first building after the barrier", sub: "Past the main entrance · last right turn · they meet you outside", view: "map", viewLabel: "Open the live map",
         body: ["No front desk and no check-in: you are staying with your parents, not registered with the hotel.", "Pay the driver the agreed fare, take the receipt if you want one, and check the seat for the phone before the car leaves."],
         checks: ["Bag out of the boot, phone in hand", "Met at the building"] });
       add({ id: "d5", kind: "day", at: T("2026-12-05T08:00"), until: T("2026-12-05T22:00"), title: "Sat 5 Dec: public holiday at Mai Khao", sub: "Day 2 of 5", body: ["National Day and Father's Day: banks closed, the resort is at its busiest of the long weekend.", "Turtle Village is 5 minutes on foot for a 7-Eleven and cheaper meals."] });
@@ -202,7 +215,7 @@
         body: ["<b>Schedule a Grab for " + fmtHM(leaveHotel) + "</b> to Phuket airport, domestic terminal (300 to 400 baht). A hotel car (1,700 to 1,800) has to be booked by your parents, since you are not a registered guest.", "<b>Decide the pickup point tonight:</b> the JW main lobby is the easy one for any driver. If you use the villa building, drop the pin on it and message the driver: past the main entrance, last right turn, at the barrier.", "Online check-in for TG228 and TG004; screenshot both passes."],
         checks: ["Car booked for " + fmtHM(leaveHotel) + ", pickup point agreed", "Checked in online", "Said the goodbyes tonight: it is an early start"] });
       add({ id: "p2", kind: "prepare", at: T("2026-12-07T21:00"), until: T("2026-12-07T23:30"), title: "Pack and set the alarm", sub: "Alarm " + fmtHM(plus(leaveHotel, -65)), checks: ["Bag packed", "Passport and parking ticket together", "Alarm set"] });
-      add({ id: "r0", kind: "morning", alert: true, at: plus(leaveHotel, -65), until: leaveHotel, title: "Wake, pack up, be at the pickup point", sub: "Car at " + fmtHM(leaveHotel), body: ["If the pickup is the main lobby, leave the villa 15 minutes early: it is about 600 m, or call for the resort cart.", "Watch the Grab driver on the map; message the pickup spot if the car stops at the wrong gate."] });
+      add({ id: "r0", kind: "morning", alert: true, at: plus(leaveHotel, -65), until: leaveHotel, title: "Wake, pack up, be at the pickup point", sub: "Car at " + fmtHM(leaveHotel), body: ["If the pickup is the main lobby, leave the villa 15 minutes early: it is about 550 m, or call for the resort cart.", "Watch the Grab driver on the map; message the pickup spot if the car stops at the wrong gate."] });
       add({ id: "r1", kind: "ride", alert: "lead", cal: true, at: leaveHotel, until: plus(leaveHotel, dP + 5), title: "Leave the resort for Phuket airport", sub: dP + " min · domestic terminal, Thai Airways", view: "ride", viewLabel: "Thai card: the airport",
         body: ["Long-weekend return traffic this morning. Do not leave later than " + fmtHM(plus(leaveHotel, 15)) + ".", "No airport fee in this direction."] });
       add({ id: "r2", kind: "airport", alert: true, at: plus(leaveHotel, dP + 5), until: T("2026-12-08T08:25"), title: "Phuket domestic terminal: bag drop and security", sub: "Thai counter closes 08:25",
