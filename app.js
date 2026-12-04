@@ -7,7 +7,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   /* ---------- state (this phone only) ---------- */
-  var S = { done: {}, checks: {}, set: { driveHome: D.defaults.driveHome, driveHotel: D.defaults.driveHotel }, ride: { choice: null, fare: "", started: null }, notes: "", ref: "", alerts: false, fired: {}, showPast: false };
+  var S = { done: {}, checks: {}, set: { driveHome: D.defaults.driveHome, driveHotel: D.defaults.driveHotel }, ride: { choice: null, fare: "", started: null }, notes: "", ref: "", dadTel: "", alerts: false, fired: {}, showPast: false };
   try { var raw = JSON.parse(localStorage.getItem(KEY) || "null"); if (raw) { Object.keys(raw).forEach(function (k) { S[k] = raw[k]; }); } } catch (e) {}
   S.set = Object.assign({ driveHome: D.defaults.driveHome, driveHotel: D.defaults.driveHotel }, S.set || {});
   S.ride = Object.assign({ choice: null, fare: "", started: null }, S.ride || {});
@@ -44,6 +44,11 @@
     return -1;
   }
 
+  function dadBtn(cls) {
+    var t = (S.dadTel || "").replace(/[^0-9+]/g, "");
+    return t.length >= 7 ? '<a class="btn ' + (cls || "") + ' navy" href="tel:' + t + '">☎ Call Dad</a>' : '<button class="btn ' + (cls || "") + '" data-go="hotel">Add Dad\'s number</button>';
+  }
+
   /* ---------- NOW ---------- */
   var lastSig = "";
   function renderNow() {
@@ -62,7 +67,7 @@
         '<div class="big" id="cd" data-at="' + s.at.getTime() + '" data-until="' + s.until.getTime() + '">' + (live ? "now · until " + hm(s.until) : "in " + c.text) + "</div>" +
         '<div class="when">' + esc(fmt(s.at, { weekday: "short", day: "numeric", month: "short" })) + " · " + hm(s.at) + " Thailand time" + (s.sub ? " · " + esc(s.sub) : "") + "</div>" +
         (nxt ? '<div class="then"><span class="lbl">then</span><span>' + hm(nxt.at) + " · " + esc(nxt.title) + "</span></div>" : "") +
-        '<div class="btns">' + (s.view ? '<button class="btn lime" data-go="' + s.view + '">' + esc(s.viewLabel || "Open") + "</button>" : "") +
+        '<div class="btns">' + (s.view ? '<button class="btn lime" data-go="' + s.view + '">' + esc(s.viewLabel || "Open") + "</button>" : "") + (s.callParent ? dadBtn("") : "") +
         '<button class="btn" data-done="' + s.id + '">✓ Done, next</button></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>';
     }
@@ -80,7 +85,7 @@
         '<div class="st-b">' + (st.body && st.body.length ? '<ul class="facts">' + st.body.map(li).join("") + "</ul>" : "") +
         (st.checks || []).map(function (c, k) { var id = st.id + ":" + k; return '<div class="chk' + (S.checks[id] ? " on" : "") + '" data-chk="' + id + '"><i>✓</i><span>' + esc(c) + "</span></div>"; }).join("") +
         '<div class="btns">' + (st.view ? '<button class="btn sm lime" data-go="' + st.view + '">' + esc(st.viewLabel || "Open") + "</button>" : "") +
-        (st.link ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(st.link.href) + '">' + esc(st.link.label) + "</a>" : "") +
+        (st.link ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(st.link.href) + '">' + esc(st.link.label) + "</a>" : "") + (st.callParent ? dadBtn("sm") : "") +
         '<button class="btn sm" data-done="' + st.id + '">' + (S.done[st.id] ? "Undo done" : "✓ Done") + "</button></div></div></details>";
     }
     $("timeline").innerHTML = html;
@@ -108,15 +113,16 @@
     var pre = chosen ? '<div class="isl"><div class="lbl">before you get in · ' + esc(chosen.name) + "</div>" +
       R.confirm.concat(chosen.confirm || []).map(function (c, k) { var id = "ride:" + chosen.id + ":" + k; return '<div class="chk' + (S.checks[id] ? " on" : "") + '" data-chk="' + id + '"><i>✓</i><span>' + c + "</span></div>"; }).join("") +
       '<div style="margin-top:12px"><div class="lbl">fare agreed (THB, whole car, everything in)</div><input class="fld mono" id="fare" inputmode="numeric" placeholder="e.g. ' + esc(chosen.typical || "") + '" value="' + esc(S.ride.fare) + '" style="margin-top:6px"></div>' +
-      '<div class="btns"><button class="btn lime" data-ov="fare">Show driver the agreed fare</button><button class="btn" data-ov="hotel">Show the hotel in Thai</button></div>' +
+      '<div class="btns"><button class="btn lime" data-ov="fare">Show driver the agreed fare</button><button class="btn" data-ov="hotel">Show the hotel in Thai</button><button class="btn" data-ov="villa">Show: past the entrance</button></div>' +
       '<div class="btns"><button class="btn navy wide" id="ride-start">' + (S.ride.started ? "Ride started " + hm(new Date(S.ride.started)) + " · reset" : "Start ride · " + R.driveMin + " min to the hotel") + "</button></div>" +
-      (S.ride.started ? '<p class="note">ETA about ' + hm(new Date(S.ride.started + S.set.driveHotel * 60000)) + '. Follow along: <a href="' + esc(D.hotel.gmapsDir) + '" target="_blank" rel="noopener">live map to the hotel</a>. The road runs north on Thepkasattri Road (402), then west toward Mai Khao beach; heading south toward Phuket Town or Patong is the wrong way.</p>' : "") +
+      (S.ride.started ? '<div class="groove" style="margin-top:10px"><div class="lbl">on the way · ETA about ' + hm(new Date(S.ride.started + S.set.driveHotel * 60000)) + '</div><ul class="facts">' + D.hotel.arrival.slice(1, 4).map(li).join("") + '</ul><div class="btns">' + dadBtn("sm") + '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(D.hotel.gmapsDir) + '">Live map to the pin</a><button class="btn sm lime" data-ov="villa">Thai: past the entrance</button></div><p class="note">North on Thepkasattri Road (402), then west toward Mai Khao beach. Heading south toward Phuket Town or Patong is the wrong way.</p></div>' : "") +
       "</div>" : "";
     $("v-ride").innerHTML =
       '<div class="isl"><div class="row sp"><span class="lbl">Phuket airport → JW Marriott, Mai Khao</span><span class="pill blue">' + R.distanceKm + " km · " + R.driveMin + " min</span></div>" +
       '<h2 style="margin-top:8px">Pick the ride before you leave the terminal</h2>' +
       '<p style="margin-top:6px">' + R.intro + "</p>" +
-      '<div class="btns"><button class="btn lime" data-ov="hotel"><span class="th" style="font-weight:700">แสดงคนขับ</span> · Show driver</button><a class="btn" target="_blank" rel="noopener" href="' + esc(D.hotel.gmapsDir) + '">Map the route</a></div></div>' +
+      '<div class="btns"><button class="btn lime" data-ov="hotel"><span class="th" style="font-weight:700">แสดงคนขับ</span> · Show driver</button><a class="btn" target="_blank" rel="noopener" href="' + esc(D.hotel.gmapsDir) + '">Map the route</a></div>' +
+      '<div class="groove" style="margin-top:12px"><div class="lbl">where exactly · from Dad</div><ul class="facts">' + D.hotel.arrival.slice(1, 4).map(li).join("") + '</ul><div class="btns"><button class="btn sm lime" data-ov="villa">Thai card: past the entrance</button>' + dadBtn("sm") + "</div></div></div>" +
       opts + pre +
       '<div class="isl"><div class="lbl">meter check</div><h3 style="margin-top:6px">What the meter should read</h3>' +
       '<p style="margin-top:4px">' + R.meterNote + "</p>" +
@@ -129,17 +135,23 @@
 
   /* ---------- HOTEL ---------- */
   function renderHotel() {
-    var H = D.hotel;
+    var H = D.hotel, P = H.pin;
     $("v-hotel").innerHTML =
       '<div class="isl"><div class="row sp"><span class="lbl">where you sleep · 4 to 8 Dec · 4 nights</span><span class="pill green">Phuket Beach Club</span></div>' +
       '<h2 style="margin-top:8px">' + esc(H.name) + "</h2>" +
-      '<div class="th" style="font-size:19px;font-weight:600;margin-top:6px;color:#000">' + esc(H.th.name) + "</div>" +
-      '<dl class="kv"><dt>address</dt><dd>' + esc(H.address) + '</dd><dt>in Thai</dt><dd class="th">' + esc(H.th.address) + "</dd><dt>phone</dt><dd><a href=\"tel:" + H.tel + '">' + esc(H.phone) + "</a></dd>" +
-      "<dt>check-in</dt><dd>" + esc(H.checkIn) + "</dd><dt>check-out</dt><dd>" + esc(H.checkOut) + "</dd><dt>booking</dt><dd>" + esc(H.booking) + "</dd></dl>" +
-      '<div class="btns"><a class="btn lime" href="tel:' + H.tel + '">Call the hotel</a><a class="btn" target="_blank" rel="noopener" href="' + esc(H.amaps) + '">Apple Maps</a><a class="btn" target="_blank" rel="noopener" href="' + esc(H.gmaps) + '">Google Maps</a></div>' +
-      '<div class="btns"><button class="btn navy wide" data-ov="hotel">Show the hotel card in Thai</button></div></div>' +
-      '<div class="isl"><div class="lbl">your villa · Marriott\'s Phuket Beach Club</div><ul class="facts">' + H.timeshare.map(li).join("") + '</ul><div class="btns"><button class="btn" data-ov="club">Show driver: Phuket Beach Club, in Thai</button></div></div>' +
-      '<div class="isl"><div class="lbl">your notes · saved on this phone only</div><textarea class="fld" id="notes" placeholder="Villa or room number, your parents\' room, the bell desk name, anything to remember" style="margin-top:8px">' + esc(S.notes) + "</textarea></div>" +
+      '<p style="margin-top:4px">' + esc(H.club) + "</p>" +
+      '<div class="groove" style="margin-top:12px"><div class="lbl">getting to the door · from Dad</div><ul class="facts">' + H.arrival.map(li).join("") + "</ul></div>" +
+      '<div class="btns">' + dadBtn("") + '<a class="btn lime" target="_blank" rel="noopener" href="' + esc(P.dad) + '">Open Dad\'s pin</a></div>' +
+      '<div class="btns"><a class="btn sm" target="_blank" rel="noopener" href="' + esc(P.amaps) + '">Pin in Apple Maps</a><a class="btn sm" target="_blank" rel="noopener" href="' + esc(H.gmapsDir) + '">Directions to the pin</a></div>' +
+      '<div class="btns"><button class="btn navy" data-ov="villa">Thai card: past the entrance</button><button class="btn" data-ov="gate">Thai card: at the barrier</button></div>' +
+      '<p class="note">Pin: ' + esc(P.coords) + ", about 600 m south of the JW main lobby. Dad's words: “" + esc(H.dadSaid) + "”</p></div>" +
+      '<div class="isl"><div class="lbl">Dad\'s number · saved on this phone only</div><input class="fld mono" id="dadtel" type="tel" inputmode="tel" autocomplete="off" placeholder="+1 or +66 number, with country code" value="' + esc(S.dadTel || "") + '" style="margin-top:8px"><p class="note">Type it once and every Call Dad button in the app dials it. It is never uploaded.</p></div>' +
+      '<div class="isl"><div class="lbl">the resort</div><h3 style="margin-top:6px">JW Marriott Phuket Resort & Spa</h3><div class="th" style="font-size:18px;font-weight:600;margin-top:4px;color:#000">' + esc(H.th.name) + "</div>" +
+      '<dl class="kv"><dt>address</dt><dd>' + esc(H.address) + '</dd><dt>in Thai</dt><dd class="th">' + esc(H.th.address) + "</dd><dt>switchboard</dt><dd><a href=\"tel:" + H.tel + '">' + esc(H.phone) + "</a></dd>" +
+      "<dt>check-in</dt><dd>" + esc(H.checkIn) + "</dd><dt>leaving</dt><dd>" + esc(H.checkOut) + "</dd><dt>booking</dt><dd>" + esc(H.booking) + "</dd></dl>" +
+      '<div class="btns"><a class="btn sm" href="tel:' + H.tel + '">Call the resort</a><a class="btn sm" target="_blank" rel="noopener" href="' + esc(H.gmaps) + '">Resort on Google Maps</a><button class="btn sm" data-ov="hotel">Hotel card in Thai</button></div></div>' +
+      '<div class="isl"><div class="lbl">the timeshare side</div><ul class="facts">' + H.timeshare.map(li).join("") + "</ul></div>" +
+      '<div class="isl"><div class="lbl">your notes · saved on this phone only</div><textarea class="fld" id="notes" placeholder="Villa number, the building name, the gate code, anything to remember" style="margin-top:8px">' + esc(S.notes) + "</textarea></div>" +
       '<div class="isl"><div class="lbl">on the property and nearby</div><ul class="facts">' + H.nearby.map(li).join("") + "</ul></div>" +
       '<div class="isl" id="wxbox"><div class="lbl">Mai Khao weather · live</div><p style="margin-top:6px" id="wxmsg">Loading the forecast…</p></div>';
     loadWx();
@@ -248,7 +260,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-v],[data-go],[data-done],[data-chk],[data-choose],[data-ov],[data-km],[data-set],#fab,#ov-x,#tg-past,#ride-start,#alerts,#reset");
     if (!t) return;
-    if (t.id === "fab") return openCard(now() > new Date(D.flights[1].arr).getTime() + 36 * 3600000 ? "airport" : "hotel");
+    if (t.id === "fab") return openCard(now() > new Date(D.flights[1].arr).getTime() + 36 * 3600000 ? "airport" : S.ride.started ? "villa" : "hotel");
     if (t.id === "ov-x") return $("ov").classList.remove("on");
     if (t.id === "tg-past") { S.showPast = !S.showPast; save(); return renderNow(); }
     if (t.id === "ride-start") { S.ride.started = S.ride.started ? null : now().getTime(); save(); return renderRide(); }
@@ -272,6 +284,7 @@
   document.addEventListener("input", function (e) {
     if (e.target.id === "fare") { S.ride.fare = e.target.value; save(); }
     if (e.target.id === "notes") { S.notes = e.target.value; save(); }
+    if (e.target.id === "dadtel") { S.dadTel = e.target.value; save(); }
     if (e.target.id === "ref") { S.ref = e.target.value.toUpperCase(); save(); }
   });
 
