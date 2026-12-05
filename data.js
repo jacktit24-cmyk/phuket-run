@@ -8,20 +8,23 @@
   function floor5(d) { return new Date(Math.floor(d.getTime() / 300000) * 300000); }
 
   var TRIP = {
-    built: "4 Dec 2026",
+    built: "5 Dec 2026",
     defaults: { driveHome: 150, driveHotel: 20 },
     flights: [
       { id: "TG003", no: "TG 003", airline: "Thai Airways", from: "UTH", to: "BKK", fromName: "Udon Thani", toName: "Bangkok Suvarnabhumi", dep: "2026-12-04T08:30:00+07:00", arr: "2026-12-04T09:35:00+07:00", dur: "1 h 05 m", aircraft: "A320", seat: "12J", cabin: "Business", bag: "1 pc · 32 kg", after: "1 h 55 m connection at Suvarnabhumi" },
-      { id: "TG207", no: "TG 207", airline: "Thai Airways", from: "BKK", to: "HKT", fromName: "Bangkok Suvarnabhumi", toName: "Phuket, domestic terminal", dep: "2026-12-04T11:30:00+07:00", arr: "2026-12-04T13:00:00+07:00", dur: "1 h 30 m", aircraft: "A320", seat: "12K", cabin: "Business", bag: "1 pc · 32 kg", after: "4 nights at Mai Khao" },
-      { id: "TG228", no: "TG 228", airline: "Thai Airways", from: "HKT", to: "BKK", fromName: "Phuket, domestic terminal", toName: "Bangkok Suvarnabhumi", dep: "2026-12-08T09:05:00+07:00", arr: "2026-12-08T10:35:00+07:00", dur: "1 h 30 m", aircraft: "A320", seat: "12J", cabin: "Business", bag: "1 pc · 32 kg", after: "1 h 55 m connection at Suvarnabhumi" },
-      { id: "TG004", no: "TG 004", airline: "Thai Airways", from: "BKK", to: "UTH", fromName: "Bangkok Suvarnabhumi", toName: "Udon Thani", dep: "2026-12-08T12:30:00+07:00", arr: "2026-12-08T13:40:00+07:00", dur: "1 h 10 m", aircraft: "A320", seat: "11K", cabin: "Business", bag: "1 pc · 32 kg" }
+      { id: "TG207", no: "TG 207", airline: "Thai Airways", from: "BKK", to: "HKT", fromName: "Bangkok Suvarnabhumi", toName: "Phuket, domestic terminal", dep: "2026-12-04T11:30:00+07:00", arr: "2026-12-04T13:00:00+07:00", dur: "1 h 30 m", aircraft: "A320", seat: "12K", cabin: "Business", bag: "1 pc · 32 kg", after: "1 night at Mai Khao · return on a new ticket" },
+      { id: "TG202", no: "TG 202", airline: "Thai Airways", from: "HKT", to: "BKK", fromName: "Phuket, domestic terminal", toName: "Bangkok Suvarnabhumi", dep: "2026-12-05T09:50:00+07:00", arr: "2026-12-05T11:20:00+07:00", dur: "1 h 30 m", aircraft: "A320", seat: "at check-in", cabin: "Business", bag: "1 pc · 32 kg", after: "1 h 10 m connection at Suvarnabhumi · tight" },
+      { id: "TG004", no: "TG 004", airline: "Thai Airways", from: "BKK", to: "UTH", fromName: "Bangkok Suvarnabhumi", toName: "Udon Thani", dep: "2026-12-05T12:30:00+07:00", arr: "2026-12-05T13:40:00+07:00", dur: "1 h 10 m", aircraft: "A320", seat: "at check-in", cabin: "Business", bag: "1 pc · 32 kg" }
     ],
     flightFacts: [
-      "One e-ticket, four flights, all <b>confirmed</b>, all Airbus A320, Royal Silk (business). Booked 20 Nov 2026 on thaiairways.com.",
-      "Bag: <b>1 piece up to 32 kg</b>, 158 cm total dimensions. On one ticket Thai tags it through to the final airport and prints both boarding passes at the first counter. Confirm both at check-in.",
-      "Counters close <b>40 minutes</b> before a domestic departure and the gate closes <b>10 minutes</b> before. Bring the passport: photo ID is checked at check-in.",
-      "Online check-in opens about 24 hours before each direction (third-party guides; Thai's own page could not be read).",
-      { c: "warn", t: "The fare is non-endorsable with change and cancellation conditions. A missed flight is expensive: keep the buffers." }
+      { c: "good", t: "<b>Plans changed on 4 Dec: you fly home today, Sat 5 Dec.</b> A new e-ticket was issued for TG 202 Phuket 09:50 to Bangkok 11:20, then TG 004 Bangkok 12:30 to Udon Thani 13:40. Both <b>confirmed</b>, Airbus A320, Royal Silk (business, class J), 14,380 baht." },
+      { c: "warn", t: "<b>No seats are assigned on the new ticket.</b> Pick them at online check-in or ask at the counter: a window on the left (A) or right (K) of row 11 or 12 is what you had before." },
+      { c: "warn", t: "<b>The Bangkok connection is only 1 h 10 m.</b> It is one ticket, so Thai tags the bag through and must rebook you if the first flight runs late, but do not plan on the lounge: go to the next gate first." },
+      "Bag: <b>1 piece up to 32 kg</b>, 158 cm total. Ask for it to be tagged to <b>UTH</b> and for both boarding passes at Phuket.",
+      "Counters close <b>40 minutes</b> before departure (09:10 at Phuket) and gates close <b>10 minutes</b> before. Passport at check-in.",
+      "<b>Gates are not on the ticket.</b> They are printed on the boarding pass and shown on the airport screens on the day; the live status buttons below show them once Thai posts them.",
+      "The new ticket has its <b>own booking reference</b>. Type the new one below so it is on the phone for check-in.",
+      { c: "warn", t: "<b>The first ticket's return (TG 228 and TG 004 on Tue 8 Dec) is no longer the plan.</b> If it has not been cancelled, call Thai Airways on +66 2 356 1111 after you land: an unused business sector may be worth a refund or a credit under the fare rules." }
     ],
     links: { checkin: "https://www.thaiairways.com/en-th/content/check-in/", manage: "https://www.thaiairways.com/", tgTel: "+6623561111" },
 
@@ -32,7 +35,7 @@
       address: "231 Moo 3, Mai Khao, Thalang, Phuket 83110 (northwest corner of the island, on Mai Khao beach)",
       phone: "+66 76 338 000", tel: "+6676338000",
       checkIn: "None for you. You are not a registered guest: your parents hold the villa and meet you at the building.",
-      checkOut: "You leave about 07:05 on Tue 8 Dec. The villa's own check-out is 10:00.",
+      checkOut: "You leave about 07:55 today, Sat 5 Dec, for the 09:50 flight.",
       booking: "Your parents' timeshare week at Marriott's Phuket Beach Club. Nothing is in your name, so skip the front desk.",
       th: { name: "เจดับบลิว แมริออท ภูเก็ต รีสอร์ท แอนด์ สปา", address: "231 หมู่ 3 ตำบลไม้ขาว อำเภอถลาง จังหวัดภูเก็ต 83110" },
       gmaps: "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Phuket+Resort+%26+Spa",
@@ -140,12 +143,12 @@
         "<b>Heading south.</b> The hotel is north of the airport. If the car turns toward Phuket Town or Patong, the driver has the wrong Marriott (there are several): show the Thai card again."
       ],
       back: [
-        "TG228 leaves at <b>09:05 on Tue 8 Dec</b>. Bag drop closes 08:25, the gate closes 08:55.",
-        "Mon 7 Dec is a substitute public holiday, so Tuesday morning carries the long-weekend traffic home. <b>Leave the hotel about 07:05</b>, 15 to 20 minutes on the road, at the terminal by 07:30.",
-        "<b>Sort the car the evening before.</b> Schedule a Grab in the app (300 to 400, no airport fee in this direction). You are not a registered guest, so a hotel car (1,700 to 1,800) has to be booked by your parents.",
-        "<b>Pickup point:</b> the JW main lobby is the one place every driver finds at 07:00. Walk or take the resort cart there, or drop the Grab pickup pin on the villa building and message the driver: past the main entrance, last right turn, at the barrier.",
+        "<b>TG 202 leaves at 09:50 today, Sat 5 Dec.</b> Bag drop closes 09:10, the gate closes 09:40.",
+        "<b>Leave the villa by 07:55</b>: 15 to 20 minutes on the road, at the domestic terminal by 08:20. Today is a public holiday at the start of a long weekend, so the terminal is busy even if the road is not. 08:10 is the latest sensible departure.",
+        "<b>Book the car now.</b> Open Grab and set the destination to Phuket International Airport, Domestic Terminal: 300 to 400 baht, no airport fee in this direction. A resort car (1,700 to 1,800) has to be called by your parents.",
+        "<b>Pickup point:</b> drop the Grab pin on the villa building and message the driver: past the main entrance, last right turn, at the barrier, Villa 3133. If no driver takes it within 5 minutes, walk or cart to the JW main lobby and rebook from there, or have your parents call the bell desk for a taxi.",
         "Say <b>domestic terminal, Thai Airways</b>. Phuket has an international and a domestic terminal a short walk apart.",
-        "Lounge: THAI <b>Royal Orchid Lounge</b>, domestic terminal, airside, 2nd floor across from gate 5. Opening time is listed as anywhere from 06:30 to 08:00, so do not count on it."
+        "Lounge: THAI <b>Royal Orchid Lounge</b>, domestic terminal, airside, 2nd floor across from gate 5. With an 08:20 arrival you have about 45 minutes before boarding at 09:20."
       ],
       sources: "Sources: Phuket101 (updated 1 Dec 2026), Phuket Expat Guide, The Phuket News on the meter tariff, Grab Thailand, Marriott and Marriott Vacation Club pages, Thai Airways check-in rules, AOT Phuket. Fares are guides, not quotes."
     },
@@ -158,7 +161,7 @@
       price: { tab: "How much?", th: "ไปโรงแรมนี้\nราคาเท่าไหร่ครับ", th2: "ราคาต่อคัน รวมค่าธรรมเนียมสนามบินแล้วใช่ไหมครับ", en: "How much to this hotel? Is that per car, with the airport fee included?" },
       meter: { tab: "Meter", th: "กรุณาเปิดมิเตอร์\nด้วยครับ", th2: "มิเตอร์ + ค่าธรรมเนียมสนามบิน 100 บาท", en: "Please turn on the meter. Meter plus the 100 baht airport fee." },
       nostop: { tab: "No stops", th: "ไม่แวะที่ไหนนะครับ\nไปโรงแรมเลย", th2: "ไม่ไปบริษัททัวร์ ไม่ไปร้านค้า", en: "No stops, please. Straight to the hotel. No tour office, no shops." },
-      airport: { tab: "To the airport", th: "ไปสนามบินภูเก็ต\nอาคารผู้โดยสารภายในประเทศ", th2: "สายการบินไทย (การบินไทย)\nเครื่องออก 09:05 น.", en: "To Phuket airport, domestic terminal. Thai Airways. The flight leaves at 09:05." },
+      airport: { tab: "To the airport", th: "ไปสนามบินภูเก็ต\nอาคารผู้โดยสารภายในประเทศ", th2: "สายการบินไทย (การบินไทย)\nเครื่องออก 09:50 น.", en: "To Phuket airport, domestic terminal. Thai Airways. The flight leaves at 09:50." },
       receipt: { tab: "Receipt", th: "ขอใบเสร็จด้วยครับ", en: "A receipt, please." }
     },
 
@@ -174,7 +177,7 @@
       "<b>Sat 5 Dec</b> is a public holiday (the late King's birthday, National Day, Father's Day) and <b>Mon 7 Dec</b> is the substitute day off: a long weekend, so the resort and the flights are busy. Banks are closed both days.",
       "5 Dec is <b>not</b> a dry day. Alcohol is sold 11:00 to midnight; the afternoon sales ban was abolished in May 2026.",
       "Weather norm for early December: about 32 °C by day, 24 °C at night, sea 28 °C, short showers on roughly one day in four.",
-      "<b>Udon Thani airport parking:</b> the airport lots A, B and C are covered, guarded and a few minutes from the terminal. 20 baht an hour, flat 200 baht per 24 hours: about 1,000 baht for this trip. Carry cash; the payment method is not confirmed. Photograph the bay and keep the ticket with the passport.",
+      "<b>Udon Thani airport parking:</b> the airport lots A, B and C are covered, guarded and a few minutes from the terminal. 20 baht an hour, flat 200 baht per 24 hours: about 400 baht for this trip now that you are back on Saturday (two 24-hour blocks). Carry cash; the payment method is not confirmed. Photograph the bay and keep the ticket with the passport.",
       "<b>Udon Thani lounge:</b> the only one is The Coral Executive Lounge, 2nd floor airside. Whether a Thai business ticket gets you in is not confirmed; ask at check-in.",
       "<b>Bangkok, both directions:</b> THAI Royal Silk Lounge (domestic), Concourse A, level 2, opposite gate A2. Thai domestic flights use concourses A and B. Whether you stay airside between the two flights is not confirmed: follow the domestic transfer signs and ask at the Udon Thani counter."
     ],
@@ -182,7 +185,7 @@
     buildSteps: function (set) {
       var dH = set.driveHome, dP = set.driveHotel, s = [];
       var parkBy = T("2026-12-04T07:00"), leaveHome = floor5(plus(parkBy, -dH));
-      var leaveHotel = floor5(plus(T("2026-12-08T09:05"), -(100 + dP)));
+      var leaveHotel = floor5(plus(T("2026-12-05T09:50"), -(95 + dP)));
       function add(o) { s.push(o); }
       add({ id: "o0", kind: "prepare", at: T("2026-12-04T00:00"), until: leaveHome, title: "Before you leave: check in online, pack, sleep", sub: "Alarm for " + fmtHM(plus(leaveHome, -40)),
         body: ["Online check-in for TG003 and TG207 if it lets you, then screenshot both boarding passes.", "Passport, phone cable and cash for the airport parking (about 1,000 baht) by the car keys.", "You are staying in your parents' villa at the JW Marriott. <b>Save Dad's number on the Hotel tab</b> so the Call Dad button works when the taxi passes the main entrance."],
@@ -208,24 +211,24 @@
       add({ id: "o10", kind: "arrive", callParent: true, at: plus(T("2026-12-04T13:35"), dP + 10), until: T("2026-12-04T16:00"), title: "Arrive: Villa 3133, the first building after the barrier", sub: "Past the main entrance · last right turn · they meet you outside", view: "map", viewLabel: "Open the live map",
         body: ["No front desk and no check-in: you are staying with your parents, not registered with the hotel.", "Pay the driver the agreed fare, take the receipt if you want one, and check the seat for the phone before the car leaves."],
         checks: ["Bag out of the boot, phone in hand", "Met at the building"] });
-      add({ id: "d5", kind: "day", at: T("2026-12-05T08:00"), until: T("2026-12-05T22:00"), title: "Sat 5 Dec: public holiday at Mai Khao", sub: "Day 2 of 5", body: ["National Day and Father's Day: banks closed, the resort is at its busiest of the long weekend.", "Turtle Village is 5 minutes on foot for a 7-Eleven and cheaper meals."] });
-      add({ id: "d6", kind: "day", at: T("2026-12-06T08:00"), until: T("2026-12-06T22:00"), title: "Sun 6 Dec: Mai Khao", sub: "Day 3 of 5", body: ["Plane spotting at the runway end of the beach is a short taxi ride south."] });
-      add({ id: "d7", kind: "day", at: T("2026-12-07T08:00"), until: T("2026-12-07T17:00"), title: "Mon 7 Dec: last full day", sub: "Substitute holiday", body: ["Tomorrow starts early: sort the ride and the bill this evening."] });
-      add({ id: "p1", kind: "prepare", alert: true, cal: true, at: T("2026-12-07T17:00"), until: T("2026-12-07T21:00"), title: "Sort tomorrow's car and check in online", sub: "Car for " + fmtHM(leaveHotel) + " · TG228 at 09:05",
-        body: ["<b>Schedule a Grab for " + fmtHM(leaveHotel) + "</b> to Phuket airport, domestic terminal (300 to 400 baht). A hotel car (1,700 to 1,800) has to be booked by your parents, since you are not a registered guest.", "<b>Decide the pickup point tonight:</b> the JW main lobby is the easy one for any driver. If you use the villa building, drop the pin on it and message the driver: past the main entrance, last right turn, at the barrier.", "Online check-in for TG228 and TG004; screenshot both passes."],
-        checks: ["Car booked for " + fmtHM(leaveHotel) + ", pickup point agreed", "Checked in online", "Said the goodbyes tonight: it is an early start"] });
-      add({ id: "p2", kind: "prepare", at: T("2026-12-07T21:00"), until: T("2026-12-07T23:30"), title: "Pack and set the alarm", sub: "Alarm " + fmtHM(plus(leaveHotel, -65)), checks: ["Bag packed", "Passport and parking ticket together", "Alarm set"] });
-      add({ id: "r0", kind: "morning", alert: true, at: plus(leaveHotel, -65), until: leaveHotel, title: "Wake, pack up, be at the pickup point", sub: "Car at " + fmtHM(leaveHotel), body: ["If the pickup is the main lobby, leave the villa 15 minutes early: it is about 550 m, or call for the resort cart.", "Watch the Grab driver on the map; message the pickup spot if the car stops at the wrong gate."] });
-      add({ id: "r1", kind: "ride", alert: "lead", cal: true, at: leaveHotel, until: plus(leaveHotel, dP + 5), title: "Leave the resort for Phuket airport", sub: dP + " min · domestic terminal, Thai Airways", view: "ride", viewLabel: "Thai card: the airport",
-        body: ["Long-weekend return traffic this morning. Do not leave later than " + fmtHM(plus(leaveHotel, 15)) + ".", "No airport fee in this direction."] });
-      add({ id: "r2", kind: "airport", alert: true, at: plus(leaveHotel, dP + 5), until: T("2026-12-08T08:25"), title: "Phuket domestic terminal: bag drop and security", sub: "Thai counter closes 08:25",
-        body: ["Bag tagged through to <b>Udon Thani (UTH)</b>, both boarding passes.", "Royal Orchid Lounge: 2nd floor airside, across from gate 5, if it is open."], checks: ["Bag tagged to UTH", "Two boarding passes"] });
-      add({ id: "r3", kind: "boarding", alert: true, at: T("2026-12-08T08:35"), until: T("2026-12-08T08:55"), title: "Boarding TG 228 · seat 12J", sub: "Gate closes 08:55" });
-      add({ id: "r4", kind: "flight", cal: true, calEnd: T("2026-12-08T10:35"), at: T("2026-12-08T09:05"), until: T("2026-12-08T10:35"), title: "TG 228 departs for Bangkok", sub: "1 h 30 m · lands 10:35", link: { href: "https://www.google.com/search?q=TG228+flight+status", label: "Live status" } });
-      add({ id: "r5", kind: "connect", at: T("2026-12-08T10:35"), until: T("2026-12-08T12:00"), title: "Bangkok: 1 h 55 m connection", sub: "Royal Silk Lounge, Concourse A", body: ["Be at the TG004 gate by 12:00."] });
-      add({ id: "r6", kind: "boarding", alert: true, at: T("2026-12-08T12:00"), until: T("2026-12-08T12:20"), title: "Boarding TG 004 · seat 11K", sub: "Gate closes 12:20" });
-      add({ id: "r7", kind: "flight", cal: true, calEnd: T("2026-12-08T13:40"), at: T("2026-12-08T12:30"), until: T("2026-12-08T13:40"), title: "TG 004 departs for Udon Thani", sub: "1 h 10 m · lands 13:40", link: { href: "https://www.google.com/search?q=TG4+flight+status", label: "Live status" } });
-      add({ id: "r8", kind: "home", at: T("2026-12-08T13:40"), until: plus(T("2026-12-08T14:10"), dH), title: "Udon Thani: bag, pay the parking, drive home", sub: "About 1,000 baht parking · home around " + fmtHM(plus(T("2026-12-08T14:10"), dH)), checks: ["Bag collected", "Parking paid"] });
+      add({ id: "q0", kind: "now", alert: true, at: T("2026-12-05T06:45"), until: leaveHotel, title: "Book the car, check in online, pack", sub: "Car for " + fmtHM(leaveHotel) + " · TG 202 at 09:50",
+        body: ["<b>Grab, right now:</b> destination Phuket International Airport, Domestic Terminal. Pickup pin on the villa building; message the driver: past the main entrance, last right turn, barrier, Villa 3133. 300 to 400 baht.", "<b>Online check-in</b> for TG 202 and TG 004 with the <b>new</b> booking reference, and choose seats: none are assigned on this ticket.", "If Grab finds no car in 5 minutes, your parents call the bell desk for a resort car or taxi, or you go to the JW main lobby and book from there."],
+        checks: ["Car booked for " + fmtHM(leaveHotel), "Checked in online, seats chosen", "Passport, phone, charger, parking ticket for Udon Thani", "Bag closed, goodbyes said"] });
+      add({ id: "q1", kind: "ride", alert: "lead", cal: true, at: leaveHotel, until: plus(leaveHotel, dP + 5), title: "Leave the villa for Phuket airport", sub: dP + " min · domestic terminal, Thai Airways", view: "ride", viewLabel: "Thai card: the airport",
+        body: ["Latest sensible departure is " + fmtHM(plus(leaveHotel, 15)) + ": the counter closes at 09:10.", "Out through the barrier, left onto the resort road, north past the main entrance, then right onto Thepkasattri Road, south to the airport. No airport fee in this direction.", "Tell the driver: domestic terminal, Thai Airways."] });
+      add({ id: "q2", kind: "airport", alert: true, at: plus(leaveHotel, dP + 5), until: T("2026-12-05T09:10"), title: "Phuket domestic terminal: bag drop and security", sub: "Thai counter closes 09:10",
+        body: ["Thai Airways counters, business (Royal Silk) lane. Bag tagged through to <b>Udon Thani (UTH)</b>, <b>both</b> boarding passes.", "Ask for seats on both flights if online check-in did not give them, and say the Bangkok connection is 1 h 10 m so the bag gets a short-connection tag.", "Royal Orchid Lounge: 2nd floor airside, across from gate 5. Leave it by 09:15."],
+        checks: ["Bag tagged to UTH", "Two boarding passes, seats on both", "Gate for TG 202 noted from the screen"] });
+      add({ id: "q3", kind: "boarding", alert: true, at: T("2026-12-05T09:20"), until: T("2026-12-05T09:40"), title: "Boarding TG 202 to Bangkok", sub: "Gate closes 09:40 · gate on the boarding pass and screens" });
+      add({ id: "q4", kind: "flight", cal: true, calEnd: T("2026-12-05T11:20"), at: T("2026-12-05T09:50"), until: T("2026-12-05T11:20"), title: "TG 202 departs for Bangkok", sub: "1 h 30 m · lands Suvarnabhumi 11:20", body: ["If the flight leaves late, tell the crew before landing that you connect to TG 004 at 12:30."], link: { href: "https://www.google.com/search?q=TG202+flight+status", label: "Live status" } });
+      add({ id: "q5", kind: "connect", alert: true, at: T("2026-12-05T11:20"), until: T("2026-12-05T12:00"), title: "Bangkok: 1 h 10 m, straight to the next gate", sub: "TG 004 boards 12:00 · gate closes 12:20",
+        body: ["<b>Gate first, lounge only if the gate is close.</b> Follow the domestic transfer signs; Thai domestic flights use concourses A and B. Check the TG 004 gate on the first screen you pass.", "The bag transfers by itself if it was tagged to UTH.", "If TG 202 lands after about 11:50, go to the Thai transfer desk or the TG 004 gate at once: on one ticket Thai must put you on the next Udon Thani flight if you miss this one.", "Royal Silk Lounge (domestic), Concourse A, level 2, opposite gate A2: ten minutes at most."],
+        checks: ["TG 004 gate found"] });
+      add({ id: "q6", kind: "boarding", alert: true, at: T("2026-12-05T12:00"), until: T("2026-12-05T12:20"), title: "Boarding TG 004 to Udon Thani", sub: "Gate closes 12:20" });
+      add({ id: "q7", kind: "flight", cal: true, calEnd: T("2026-12-05T13:40"), at: T("2026-12-05T12:30"), until: T("2026-12-05T13:40"), title: "TG 004 departs for Udon Thani", sub: "1 h 10 m · lands 13:40", link: { href: "https://www.google.com/search?q=TG4+flight+status", label: "Live status" } });
+      add({ id: "q8", kind: "home", at: T("2026-12-05T13:40"), until: plus(T("2026-12-05T14:10"), dH), title: "Udon Thani: bag, pay the parking, drive home", sub: "About 400 baht parking · home around " + fmtHM(plus(T("2026-12-05T14:10"), dH)),
+        body: ["Parking since Friday about 07:00 is two 24-hour blocks at 200 baht. Cash ready, ticket with the passport.", "143 km home: Highway 22 east, then 2280 and 222. About 2 h 10 m on clear roads; it is a holiday Saturday, so allow 2 h 30 m.", "If a bag did not make the short Bangkok connection, report it at the Thai desk in arrivals before leaving: they deliver it."],
+        checks: ["Bag collected", "Parking paid"], link: { href: "https://www.google.com/maps/dir/?api=1&origin=Udon+Thani+International+Airport&travelmode=driving", label: "Drive home" } });
       return s;
     }
   };

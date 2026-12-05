@@ -128,7 +128,7 @@
       '<p style="margin-top:4px">' + R.meterNote + "</p>" +
       '<div class="step2" style="margin-top:10px"><div class="stepper"><button data-km="-1">−</button><b id="km">' + R.distanceKm + ' km</b><button data-km="1">+</button></div><div><div class="price mono" style="font:600 22px var(--mono)" id="est">' + est(R.distanceKm) + ' THB</div><div class="lbl">meter + ' + m.airportFee + " airport fee</div></div></div></div>" +
       '<div class="isl"><div class="lbl">avoid</div><ul class="facts">' + R.avoid.map(function (a) { return li({ c: "warn", t: a }); }).join("") + "</ul></div>" +
-      '<div class="isl"><div class="lbl">going back · 8 Dec</div><h3 style="margin-top:6px">Hotel → Phuket airport, domestic terminal</h3><ul class="facts">' + R.back.map(li).join("") + '</ul><div class="btns"><button class="btn lime" data-ov="airport">Show driver: the airport, in Thai</button></div></div>' +
+      '<div class="isl"><div class="lbl">going back · today, Sat 5 Dec</div><h3 style="margin-top:6px">Villa → Phuket airport, domestic terminal</h3><ul class="facts">' + R.back.map(li).join("") + '</ul><div class="btns"><button class="btn lime" data-ov="airport">Show driver: the airport, in Thai</button></div></div>' +
       (R.sources ? '<div class="src">Checked ' + esc(R.checked) + ". " + R.sources + "</div>" : "");
     $("v-ride")._est = est; $("v-ride")._km = R.distanceKm;
   }
@@ -137,7 +137,7 @@
   function renderHotel() {
     var H = D.hotel, P = H.pin;
     $("v-hotel").innerHTML =
-      '<div class="isl"><div class="row sp"><span class="lbl">where you sleep · 4 to 8 Dec · 4 nights</span><span class="pill green">Phuket Beach Club</span></div>' +
+      '<div class="isl"><div class="row sp"><span class="lbl">where you slept · 4 to 5 Dec · 1 night</span><span class="pill green">Phuket Beach Club</span></div>' +
       '<h2 style="margin-top:8px">' + esc(H.name) + "</h2>" +
       '<p style="margin-top:4px">' + esc(H.club) + "</p>" +
       '<div class="groove" style="margin-top:12px"><div class="lbl">getting to the door · from Dad</div><ul class="facts">' + H.arrival.map(li).join("") + "</ul></div>" +
@@ -169,10 +169,10 @@
         (f.after ? '<div class="day" style="text-align:center;margin:10px 0 0">' + esc(f.after) + "</div>" : "");
     }).join("");
     $("v-flights").innerHTML =
-      '<div class="isl"><div class="row sp"><span class="lbl">Thai Airways · one ticket · 4 flights</span><span class="pill lime">Royal Silk</span></div>' +
+      '<div class="isl"><div class="row sp"><span class="lbl">Thai Airways · two tickets · 4 flights</span><span class="pill lime">Royal Silk</span></div>' +
       '<h2 style="margin-top:8px">Udon Thani ⇄ Phuket via Bangkok</h2>' +
       '<ul class="facts">' + D.flightFacts.map(li).join("") + "</ul>" +
-      '<div style="margin-top:10px"><div class="lbl">booking reference · typed once, kept on this phone only</div><input class="fld mono" id="ref" autocapitalize="characters" autocomplete="off" maxlength="8" placeholder="6 characters from the e-ticket" value="' + esc(S.ref) + '" style="margin-top:6px;text-transform:uppercase"></div>' +
+      '<div style="margin-top:10px"><div class="lbl">booking reference for today · the NEW ticket of 4 Dec · kept on this phone only</div><input class="fld mono" id="ref" autocapitalize="characters" autocomplete="off" maxlength="8" placeholder="6 characters from the e-ticket" value="' + esc(S.ref) + '" style="margin-top:6px;text-transform:uppercase"></div>' +
       '<div class="btns"><a class="btn lime" target="_blank" rel="noopener" href="' + esc(D.links.checkin) + '">Online check-in</a><a class="btn" target="_blank" rel="noopener" href="' + esc(D.links.manage) + '">Manage booking</a><a class="btn" href="tel:' + D.links.tgTel + '">Call Thai Airways</a></div></div>' + cards;
   }
 
@@ -180,7 +180,7 @@
   function renderMore() {
     $("v-more").innerHTML =
       '<div class="isl"><div class="lbl">reminders</div><h3 style="margin-top:6px">Two ways to be reminded</h3>' +
-      '<ul class="facts"><li class="good"><b>Calendar alarms (works with the phone locked).</b> One tap adds the trip to the iPhone Calendar with alarms: leave home, each flight, book the return car, leave the hotel.</li><li><b>Alerts in this app.</b> A banner here 30 minutes before and at each move, while the app is open.</li></ul>' +
+      '<ul class="facts"><li class="good"><b>Calendar alarms (works with the phone locked).</b> One tap adds the trip to the iPhone Calendar with alarms: leave the villa and each flight home.</li><li><b>Alerts in this app.</b> A banner here 30 minutes before and at each move, while the app is open.</li></ul>' +
       '<div class="btns"><a class="btn lime" href="phuket-run.ics">Add the trip to Calendar</a><button class="btn' + (S.alerts ? " navy" : "") + '" id="alerts">' + (S.alerts ? "In-app alerts: on" : "Turn on in-app alerts") + "</button></div>" +
       '<p class="note">The calendar file assumes ' + D.defaults.driveHome + ' minutes from home and ' + D.defaults.driveHotel + ' minutes from the hotel. Change the numbers below and the in-app plan moves with them.</p></div>' +
       '<div class="isl"><div class="lbl">your numbers</div>' +
@@ -195,8 +195,8 @@
     setNote();
   }
   function setNote() {
-    var a = steps.filter(function (s) { return s.id === "o1"; })[0], b = steps.filter(function (s) { return s.id === "r1"; })[0], el = $("setnote");
-    if (el && a && b) el.textContent = "With these numbers: leave home " + hm(a.at) + " on Fri 4 Dec, leave the hotel " + hm(b.at) + " on Tue 8 Dec.";
+    var a = steps.filter(function (s) { return s.id === "o1"; })[0], b = steps.filter(function (s) { return s.id === "q1"; })[0], el = $("setnote");
+    if (el && a && b) el.textContent = "With these numbers: leave home " + hm(a.at) + " on Fri 4 Dec, leave the villa " + hm(b.at) + " on Sat 5 Dec.";
   }
 
   /* ---------- weather (Open-Meteo, no key; fails quietly offline) ---------- */
@@ -261,7 +261,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-v],[data-go],[data-done],[data-chk],[data-choose],[data-ov],[data-km],[data-set],#fab,#ov-x,#tg-past,#ride-start,#alerts,#reset");
     if (!t) return;
-    if (t.id === "fab") return openCard(now() > new Date(D.flights[1].arr).getTime() + 36 * 3600000 ? "airport" : S.ride.started ? "villa" : "hotel");
+    if (t.id === "fab") return openCard(now() > new Date(D.flights[2].dep).getTime() - 8 * 3600000 ? "airport" : S.ride.started ? "villa" : "hotel");
     if (t.id === "ov-x") return $("ov").classList.remove("on");
     if (t.id === "tg-past") { S.showPast = !S.showPast; save(); return renderNow(); }
     if (t.id === "ride-start") { S.ride.started = S.ride.started ? null : now().getTime(); save(); return renderRide(); }

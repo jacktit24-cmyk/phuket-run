@@ -11,7 +11,7 @@ const out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Phuket Run//EN", "CALS
 for (const s of steps.filter(x => x.cal)) {
   const end = s.calEnd || new Date(s.at.getTime() + 30 * 60000);
   const alarms = s.kind === "flight" ? [60] : s.alert === "lead" ? [60, 15, 0] : [0];
-  const loc = s.kind === "drive" ? "Udon Thani International Airport" : (s.id === "r1" || s.id === "p1") ? "JW Marriott Phuket Resort & Spa, Mai Khao" : "";
+  const loc = s.kind === "drive" ? "Udon Thani International Airport" : (s.id === "q1") ? "JW Marriott Phuket Resort & Spa, Mai Khao" : "";
   out.push("BEGIN:VEVENT", "UID:" + s.id + "@phuket-run", "DTSTAMP:20261203T100000Z", "DTSTART:" + z(s.at), "DTEND:" + z(end),
     "SUMMARY:" + esc(s.title), "DESCRIPTION:" + esc([s.sub].concat(s.body || []).filter(Boolean).join(" · ")));
   if (loc) out.push("LOCATION:" + esc(loc));
